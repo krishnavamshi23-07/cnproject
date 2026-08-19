@@ -1,0 +1,100 @@
+{
+  "project_name": "Federated Learning-Based Intrusion Detection Across Campus Subnets",
+  "version": "1.0.0",
+  "author": "Academic Final Year Project",
+  "dataset": {
+    "name": "CIC-IDS2017/2018 Simulated Benchmark",
+    "total_samples": 8000,
+    "features": [
+      "flow_duration",
+      "tot_fwd_pkts",
+      "tot_bwd_pkts",
+      "tot_len_fwd_pkts",
+      "tot_len_bwd_pkts",
+      "fwd_pkt_len_mean",
+      "bwd_pkt_len_mean",
+      "flow_bytes_s",
+      "flow_pkts_s",
+      "flow_iat_mean",
+      "flow_iat_std",
+      "fwd_iat_mean",
+      "bwd_iat_mean",
+      "syn_flag_cnt",
+      "rst_flag_cnt",
+      "psh_flag_cnt",
+      "ack_flag_cnt",
+      "urg_flag_cnt",
+      "down_up_ratio",
+      "pkt_size_avg",
+      "init_fwd_win_byts",
+      "init_bwd_win_byts"
+    ],
+    "classes": [
+      "BENIGN",
+      "DDoS_LOIC",
+      "PortScan_Nmap",
+      "SSH_BruteForce",
+      "Botnet_Ares",
+      "WebAttack_SQLi"
+    ]
+  },
+  "subnets": [
+    {
+      "id": "client_A",
+      "name": "Building A - Computer Science & Data Center",
+      "subnet_ip": "10.10.10.0/24",
+      "dominant_attacks": ["DDoS_LOIC", "PortScan_Nmap"],
+      "benign_ratio": 0.45,
+      "traffic_profile": "High throughput web services & compute cluster"
+    },
+    {
+      "id": "client_B",
+      "name": "Building B - Administration & Finance Subnet",
+      "subnet_ip": "10.10.20.0/24",
+      "dominant_attacks": ["SSH_BruteForce", "WebAttack_SQLi"],
+      "benign_ratio": 0.70,
+      "traffic_profile": "ERP portals, financial databases, authenticated logins"
+    },
+    {
+      "id": "client_C",
+      "name": "Building C - Engineering Research & IoT Labs",
+      "subnet_ip": "10.10.30.0/24",
+      "dominant_attacks": ["Botnet_Ares", "PortScan_Nmap"],
+      "benign_ratio": 0.50,
+      "traffic_profile": "IoT telemetry, embedded gateways, robotics controllers"
+    },
+    {
+      "id": "client_D",
+      "name": "Building D - Student Dormitories & Campus Wi-Fi",
+      "subnet_ip": "10.10.40.0/24",
+      "dominant_attacks": ["DDoS_LOIC", "Botnet_Ares", "SSH_BruteForce"],
+      "benign_ratio": 0.35,
+      "traffic_profile": "High volume P2P, streaming, diverse unmanaged BYOD endpoints"
+    }
+  ],
+  "federated": {
+    "num_rounds": 10,
+    "clients_per_round": 4,
+    "local_epochs": 3,
+    "learning_rate": 0.01,
+    "batch_size": 32,
+    "non_iid_alpha": 0.5,
+    "differential_privacy": {
+      "enabled": false,
+      "noise_multiplier": 0.1,
+      "clip_norm": 1.0
+    },
+    "straggler_simulation": {
+      "enabled": true,
+      "straggler_rate": 0.25,
+      "delay_multiplier": 3.0
+    },
+    "personalization": {
+      "fine_tune_epochs": 2,
+      "fine_tune_lr": 0.005
+    }
+  },
+  "database": {
+    "sqlite_path": "results/fl_experiments.db"
+  }
+}

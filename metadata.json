@@ -1,0 +1,6 @@
+{
+  "name": "Federated Learning Campus IDS",
+  "description": "Software simulation of Federated Learning-Based Intrusion Detection across 4 campus subnets (Building A, B, C, D) using FedAvg, Non-IID partitioning, differential privacy, straggler mitigation, and centralized baseline comparison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
